@@ -1,0 +1,32 @@
+{% extends "_layout.html" %}
+{% block form_institution %}
+<h1>Institution form</h1>
+<form method="POST" action="{% url "postInstitution" %}">
+    {% csrf_token %}
+{% for field in form %}
+    {% if field.name != "participants_field" %}
+        <div class="row">
+            <div class="input-field col s12">
+                {{field}}
+                <label for="{{field.id_for_label}}">{{field.label}}</label>
+                <span class="helper-text" data-error="{% for error in field.errors %}
+                {{error}}
+                {% endfor %}
+                "data-success="right">{{field.help_text}}</span>
+            </div>
+        </div>
+    {% else %}
+        <div class="row">
+             <div id="participants">
+                <div class="input-field col s12">
+                    {{field}}
+                    <label for="{{field.id_for_label}}">{{field.label}}</label>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endfor %}
+<button id="addParticipant" class="waves-effect waves-light btn">Add participant</button>
+<button type="submit" class="waves-effect waves-light btn"><i class="material-icons left">login</i>Create</button>
+</form>
+{% endblock form_institution %}
